@@ -50,9 +50,6 @@ extra_css:
           <h3>{{ project.example }}</h3>
           <p>{{ project.requirements }}</p>
           <pre><code>{{ project.commands | escape }}</code></pre>
-          {% if project.guide %}
-            <a class="text-link" href="{{ project.link }}/blob/main/{{ project.guide }}">Setup guide ↗</a>
-          {% endif %}
         </details>
         {% if paper %}
           <details>

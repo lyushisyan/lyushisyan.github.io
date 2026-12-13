@@ -18,7 +18,6 @@
     cd NEP-kappa
     python -m pip install -e .
     nepkappa info examples/nep-rta-wigner-3ph.yaml
-  guide: "docs/source/starting.rst"
 
 - name: "PhonoMC"
   id: phonomc

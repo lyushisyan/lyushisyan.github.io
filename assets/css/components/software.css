@@ -19,7 +19,6 @@
 .software-actions h3, .software-actions p { margin: 0 0 0.65rem; }
 .software-actions details[open] { padding-bottom: 0.6rem; }
 .software-actions pre { margin: 0; padding: 1rem; background: var(--surface-subtle); font-size: var(--font-size-meta); border-radius: var(--radius-md); overflow: auto; }
-.software-actions .text-link { margin-top: 0.5rem; }
 @media (max-width: 740px) {
   .software-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "body" "figure" "actions"; font-size: var(--font-size-content); gap: 0.85rem; }
   .software-meta { gap: 0.15rem 0.7rem; }
