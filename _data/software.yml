@@ -1,41 +1,42 @@
 - name: "NEP-kappa"
-  category: "Phonon workflow"
+  id: nep-kappa
   logo: "/assets/img/software/NEP-kappa-logo-880x740.png"
-  summary: >-
-    A YAML-driven framework that links first-principles and machine-learning force models
-    to finite-temperature phonons, lattice thermal transport, and nonequilibrium dynamics.
+  summary: "Phonon transport calculations"
   description: >-
-    NEP-kappa 2.0 connects NEP, VASP, MACE, and ASE calculators to a reproducible workflow
-    for force constants, phonon properties, thermal-conductivity calculations, and
-    time-dependent phonon simulations.
-  status: "Open source"
-  tags:
-    - "NEP / VASP / MACE"
-    - "3ph + 4ph transport"
-    - "QHA + SSCHA"
-    - "TD-BTE"
+    Calculate lattice thermal conductivity or follow how energy moves between phonon modes.
+    A single YAML input connects first-principles or machine-learned forces to phonon transport solvers.
+  tags: ["Python", "NEP / VASP / MACE", "3- and 4-phonon scattering", "TD-BTE"]
   link: "https://github.com/lyushisyan/NEP-kappa"
   docs: "https://nep-kappa.readthedocs.io"
   papers_page: "/software/nep-kappa-papers/"
+  citations: [liu2026nepkappa, fei2026jap]
+  figure: "NEP-kappa workflows for steady transport, phonon thermalization and spatial heat propagation"
+  example: "Check the 3C-SiC input"
+  requirements: "Use Python 3.10 or newer in a virtual environment. These commands install NEP-kappa and check the example configuration without running the simulation."
+  commands: |-
+    git clone https://github.com/lyushisyan/NEP-kappa.git
+    cd NEP-kappa
+    python -m pip install -e .
+    nepkappa info examples/nep-rta-wigner-3ph.yaml
+  guide: "docs/source/starting.rst"
 
 - name: "PhonoMC"
-  category: "Monte Carlo solver"
+  id: phonomc
   logo: "/assets/img/software/PhonoMC-logo.png"
-  summary: >-
-    A C++17 deviational phonon Monte Carlo solver for thin films, interfaces, and device
-    geometries with fixed or locally temperature-dependent scattering.
+  summary: "Monte Carlo heat flow simulations"
   description: >-
-    PhonoMC imports full-Brillouin-zone phonon data and follows computational carriers through
-    nanoscale structures. It supports local temperature reconstruction, spectrum-selective
-    heating, and heat flow across interfaces.
-  status: "Open source"
-  tags:
-    - "Deviational Monte Carlo"
-    - "Temperature-dependent scattering"
-    - "Device geometry"
-    - "OpenMP"
+    Simulate heat flow in thin films and devices with temperature-dependent phonon scattering.
+    Follow heat carriers across interfaces and map local temperatures and heat flux.
+  tags: ["C++17", "Deviational Monte Carlo", "HDF5", "OpenMP"]
   link: "https://github.com/lyushisyan/PhonoMC"
   docs: "https://phonomc.readthedocs.io/"
-  papers:
-    - label: "PhonoMC paper"
-      url: "https://doi.org/10.48550/arXiv.2609.21884"
+  citations: [liu2026phonomc]
+  figure: "PhonoMC workflow from phonon and device inputs to a simulated temperature field"
+  example: "Simulate a 100 nm silicon film"
+  requirements: "Use CMake 3.20 or newer, a C++17 compiler and HDF5 with C++ support. This example runs a cross-plane calculation with OpenMP."
+  commands: |-
+    git clone https://github.com/lyushisyan/PhonoMC.git
+    cd PhonoMC
+    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DPHONOMC_ENABLE_OPENMP=ON
+    cmake --build build -j 4
+    OMP_NUM_THREADS=4 ./build/PhonoMC example/input_cross_100nm.toml

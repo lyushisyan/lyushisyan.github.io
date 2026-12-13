@@ -1,5 +1,5 @@
-
 - date: "2026-08-23"
+  cv_title: "Third place, Bauman MSTU competition for physics papers published in 2025"
   summary: "Our work on wave–particle phonon transport received a Bauman MSTU award for scientific papers published in 2025."
   type: "Award"
   title: "Our paper “Quantifying particle and wave effects in phonon transport of pillared graphene nanoribbons,” co-authored with Vladimir I. Khvesyuk, won third place in Bauman Moscow State Technical University’s competition for the best scientific work in physics published in 2025."
@@ -7,6 +7,7 @@
   link_label: "View competition results"
 
 - date: "2026-07-18"
+  cv_title: "Best Poster Award, PTES 2026 and the 10th Workshop on Thermal Transport, Harbin"
   summary: "Best Poster Award at PTES 2026 and the 10th Workshop on Thermal Transport, Harbin."
   type: "Award"
   title: "Received the Best Poster Award for “Phonon Monte Carlo Simulation for Thermal Management in Nanostructures” at the joint conference of PTES 2026 and the 10th Workshop on Thermal Transport (WTT), held in Harbin, China."
@@ -26,24 +27,28 @@
   link_label: "View event photo"
 
 - date: "2025-10-17"
+  cv_title: "Outstanding Poster Award, 9th Workshop on Thermal Transport, Changsha"
   type: "Award"
   title: "Received Outstanding Poster Award at WTT-2025 (9th National Workshop on Thermal Transport)."
   detail: "/assets/pdf/news/wtt9.jpg"
   link_label: "View certificate"
 
 - date: "2025-07-02"
+  cv_title: "First prize for an oral presentation, XVIII All-Russian School-Conference on Thermophysics and Physical Hydrogas Dynamics, Moscow"
   type: "Award"
   title: "Won First Prize for oral presentation at AVTiFG — the XVIII All-Russian School-Conference on Thermophysics and Physical Hydrogas Dynamics."
   detail: "/assets/pdf/news/avtifg2025.jpg"
   link_label: "View certificate"
 
 - date: "2024-03-26"
+  cv_title: "Invited speaker, ATOMEXPO alumni forum on green technology"
   type: "Invited talk"
   title: "Invited to speak at the ATOMEXPO-2024 alumni forum, sharing perspectives on green technology with the next generation."
   detail: "https://www.rudn.ru/media/news/international-cooperation/rudn-provel-vstrechu-vypusknikov-partnerskih-vuzov-gk-rosatom-na-mejdunarodnom-forume-atomekspo--2024"
   link_label: "Read event coverage"
 
 - date: "2023-04-13"
+  cv_title: "Best Student Oral Presentation, 65th Scientific Conference, MIPT"
   type: "Award"
   title: "Awarded Best Student Oral Presentation at the 65th All-Russian Scientific Conference, MIPT."
   detail: "/assets/pdf/news/mipt2023.jpg"

@@ -1,9 +1,26 @@
-.cv-section { margin: 2rem 0; }
-.cv-section h2 { margin: 0 0 1.2rem; }
-.cv-records { margin: 0; }
-.cv-records > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.25rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
-.cv-records dt { color: var(--muted); font-size: var(--font-size-content); font-variant-numeric: tabular-nums; }
-.cv-records dd { margin: 0; font-size: var(--font-size-body); line-height: var(--line-height-reading); }
-.cv-section ul { padding-left: 1.2rem; font-size: var(--font-size-body); line-height: var(--line-height-reading); }
-.cv-more { margin-top: 2rem; color: var(--muted); font-size: var(--font-size-content); }
-@media (max-width: 480px) { .cv-records > div { grid-template-columns: 1fr; gap: 0.3rem; } }
+.cv-header { margin-bottom: 0; }
+.cv-header .listing-hero-summary { margin-top: 0.3rem; }
+.cv-header .download-link { min-height: 44px; padding-inline: 1rem; border-color: var(--accent); font-size: var(--font-size-link); }
+.cv-section { display: grid; grid-template-columns: 30% 1fr; gap: 1.5rem; padding-top: 2rem; }
+.cv-section + .cv-section { margin-top: 2rem; border-top: 1px solid var(--line); }
+.cv-section h2 { margin: 0; font-size: clamp(1.5rem, 2.25vw, 1.75rem); }
+.cv-records { display: grid; gap: 1.35rem; margin: 0; }
+.cv-records > div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; }
+.cv-records dt { color: var(--accent); font-size: var(--font-size-link); font-variant-numeric: tabular-nums; line-height: 1.8; }
+.cv-records dd { margin: 0; font-size: var(--font-size-content); color: var(--muted); }
+.cv-records strong { display: block; font-size: var(--font-size-body); font-weight: 600; color: var(--heading); }
+
+@media (max-width: 930px) {
+  .cv-section { grid-template-columns: 1fr; gap: 1rem; padding-top: 1.5rem; }
+  .cv-section + .cv-section { margin-top: 1.5rem; }
+}
+@media (max-width: 620px) {
+  .cv-records > div { grid-template-columns: 1fr; gap: 0.125rem; }
+  .cv-records dd { text-wrap: pretty; font-size: var(--font-size-link); }
+}
+@media print {
+  .site-header, .site-footer, .skip-link, .cv-header .download-link { display: none; }
+  body, .content { display: block; min-height: 0; background: white; width: 100%; padding: 0; }
+  .cv-records > div { break-inside: avoid; }
+  .cv-section h2 { break-after: avoid; }
+}

@@ -2,40 +2,40 @@
   title_ru: "Численные методы моделирования"
   subtitle: "Численные методы моделирования"
   url: /teaching/numerical-simulation-methods/
-  repository: "https://github.com/lyushisyan/python-ml-course"
-  overview: "Three lectures on numerical simulation methods for thermophysics, with Russian Beamer slides and Jupyter notebooks."
-  overview_ru: "Три лекции по численным методам моделирования в теплофизике с презентациями Beamer на русском языке и блокнотами Jupyter."
+  repository: "https://github.com/lyushisyan/computational-methods-course"
+  overview: "Explore heat transport through Python exercises, Monte Carlo simulations and machine learning. Each lecture includes slides in Russian and a Jupyter notebook."
+  overview_ru: "Изучайте теплоперенос на примерах с использованием Python, метода Монте-Карло и машинного обучения. К каждой лекции прилагаются слайды на русском языке и блокнот Jupyter."
   topics:
     - num: 1
       topic: "Python for Scientific Computing"
       topic_ru: "Python для научных вычислений"
       materials:
-        - name: "Beamer (RU)"
+        - name: "Slides (RU)"
           language: ru
           kind: slides
           url: "/assets/teaching/python/Lecture_01.pdf"
-        - name: "Jupyter Notebook"
+        - name: "Notebook"
           kind: notebook
-          url:
+          url: "https://github.com/lyushisyan/computational-methods-course/blob/main/lecture_1_python.ipynb"
     - num: 2
       topic: "Fundamentals of the Monte Carlo Method"
       topic_ru: "Основы метода Монте-Карло"
       materials:
-        - name: "Beamer (RU)"
+        - name: "Slides (RU)"
           language: ru
           kind: slides
           url: "/assets/teaching/python/Lecture_02.pdf"
-        - name: "Jupyter Notebook"
+        - name: "Notebook"
           kind: notebook
-          url:
+          url: "https://github.com/lyushisyan/computational-methods-course/blob/main/lecture_2_monte_carlo.ipynb"
     - num: 3
       topic: "Machine Learning in Computational Physics"
       topic_ru: "Машинное обучение в вычислительной физике"
       materials:
-        - name: "Beamer (RU)"
+        - name: "Slides (RU)"
           language: ru
           kind: slides
           url: "/assets/teaching/python/Lecture_03.pdf"
-        - name: "Jupyter Notebook"
+        - name: "Notebook"
           kind: notebook
-          url:
+          url: "https://github.com/lyushisyan/computational-methods-course/blob/main/lecture_3_machine_learning.ipynb"

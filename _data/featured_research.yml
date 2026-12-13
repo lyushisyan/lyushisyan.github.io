@@ -1,23 +1,12 @@
+- publication_key: "liu2026scatteringsequenceentropyreveals"
+  short_title: "Scattering sequence and phonon hydrodynamics"
+  summary: "Scattering sequences reveal why collective heat flow is stronger in graphene than in boron arsenide."
+- publication_key: "liu2026excitation"
+  short_title: "Size-Dependent Modulation by Targeted Phonon Excitation"
+  summary: "Targeted phonon excitation can suppress thermal conductivity in bulk crystals and enhance it in nanofilms at low excitation frequencies."
 - publication_key: "shixian2025wave"
-  label: "Wave–particle phonon transport"
-  summary: "Combines Monte Carlo and molecular dynamics simulations to quantify particle-like and wave-like contributions to heat transport in pillared graphene nanoribbons."
-  methods:
-    - "Monte Carlo"
-    - "Molecular dynamics"
-    - "Graphene"
-
+  short_title: "Wave effects in pillared graphene ribbons"
+  summary: "As graphene ribbons with pillars narrow, wave effects on heat conduction first grow stronger and then weaken."
 - publication_key: "shixian2025jap"
-  label: "ML-based nanothermophysics"
-  summary: "Uses neuroevolution machine-learned potentials and lattice dynamics to study how confinement, size, and temperature shape the heat capacity of silicon nanostructures."
-  methods:
-    - "NEP"
-    - "Lattice dynamics"
-    - "Nanostructures"
-
-- publication_key: "shixian2024determination"
-  label: "Roughness-dependent size effects"
-  summary: "Examines how diameter, surface roughness, and quantum size effects jointly govern heat capacity and thermal conductivity in rough silicon nanowires."
-  methods:
-    - "Surface roughness"
-    - "Fuchs-Sondheimer"
-    - "Ballistic transport"
+  short_title: "Heat capacity of silicon nanostructures"
+  summary: "At low temperatures, silicon films, wires and quantum dots store more heat per unit mass than bulk silicon."

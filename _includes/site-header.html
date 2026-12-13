@@ -1,0 +1,24 @@
+<header class="site-header">
+  <div class="container header-row">
+    <a class="site-logo" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} — home">
+      <svg width="54" height="38" viewBox="0 0 54 38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M2 19Q8 19 13 10T27 19T41 28T52 19M2 19Q8 19 13 28T27 19T41 10T52 19"/>
+        <path d="M2 19H52" opacity=".4"/>
+        <g fill="currentColor" stroke="none"><circle cx="2" cy="19" r="2"/><circle cx="27" cy="19" r="3"/><circle cx="52" cy="19" r="2"/></g>
+      </svg>
+    </a>
+    <div class="desktop-navigation">{% include site-navigation.html %}</div>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="moon" d="M21 13a9 9 0 1 1-10-10A7.4 7.4 0 0 0 21 13Z"/>
+        <g class="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></g>
+      </svg>
+    </button>
+    <details class="mobile-navigation">
+      <summary aria-label="Navigation">
+        <svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 5H20M2 11H20M2 17H20"/></svg>
+      </summary>
+      {% include site-navigation.html label="Mobile navigation" %}
+    </details>
+  </div>
+</header>

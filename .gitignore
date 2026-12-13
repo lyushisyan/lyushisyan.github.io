@@ -7,4 +7,5 @@ _site/
 vendor/
 .bundle/
 /tmp/
+/assets/pdf/CV/
 /assets/teaching/python/*_ZH.pdf

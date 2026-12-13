@@ -1,40 +1,19 @@
-/* News as a dated academic record. */
-.news-timeline {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.news-timeline-item {
-  display: grid;
-  grid-template-columns: 8.5rem minmax(0, 1fr);
-  gap: 1.25rem;
-  border-bottom: 1px solid var(--line);
-  padding: 1.35rem 0;
-}
-.news-timeline-date {
-  color: var(--accent);
-  font-size: var(--font-size-content);
-  font-variant-numeric: tabular-nums;
-  padding-top: 0.1rem;
-}
-.news-card { min-width: 0; }
-.news-type {
-  color: var(--accent);
-  font-size: var(--font-size-meta);
-  background: var(--accent-soft);
-  padding: 0.15rem 0.5rem;
-  border-radius: var(--radius-sm);
-}
-.news-card-title {
-  margin: 0.55rem 0 0;
-  color: var(--text);
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-reading);
-}
-.news-card-link {
-  margin-top: 0.5rem;
-  font-size: var(--font-size-content);
-}
+.news-year { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; }
+.news-year h2 { margin: 0; }
+.news-year + .news-year { padding-top: 1.65rem; border-top: 1px solid var(--line); }
+@media (max-width: 760px) { .news-year { grid-template-columns: 1fr; } }
+.news-timeline { margin: 0; padding: 0; list-style: none; }
+.news-timeline-item { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1.25rem; padding: 1.65rem 0; }
+.news-timeline-item:first-child { padding-top: 0; }
+.news-timeline-item + li { border-top: 1px solid var(--line); }
+.news-timeline-date { color: var(--muted); font-size: var(--font-size-link); font-variant-numeric: tabular-nums; padding-top: 0.15rem; }
+.news-card { max-width: 75ch; }
+.news-type { display: inline-block; color: var(--accent); background: var(--accent-soft); font-size: var(--font-size-meta); font-weight: 500; padding: 0.15rem 0.6rem; border-radius: var(--radius-sm); }
+.news-card-title { margin: 0.65rem 0 0; }
+.news-card-link { margin-top: 0.3rem; }
+.news-card-link::after { content: '↗'; }
 @media (max-width: 640px) {
-  .news-timeline-item { grid-template-columns: 1fr; gap: 0.35rem; }
+  .news-timeline-item { display: block; padding-block: 1rem; font-size: var(--font-size-content); }
+  .news-timeline-date { float: right; font-size: var(--font-size-meta); }
+  .news-card-title { clear: both; }
 }

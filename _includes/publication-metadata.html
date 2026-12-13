@@ -1,0 +1,24 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {% for paper in site.data.publications %}
+      {% assign article_url = page.url | absolute_url | append: '#publication-' | append: paper.key %}
+      {
+        "@type": "ScholarlyArticle",
+        "@id": {{ article_url | jsonify }},
+        "url": {{ article_url | jsonify }},
+        "name": {{ paper.title | jsonify }},
+        "datePublished": {{ paper.year | append: "" | jsonify }},
+        "isPartOf": { "@type": "Periodical", "name": {{ paper.journal | jsonify }} },
+        {% if paper.doi != "" %}"identifier": {{ paper.doi | prepend: "https://doi.org/" | jsonify }},{% endif %}
+        {% if paper.link != "" %}"sameAs": {{ paper.link | jsonify }},{% endif %}
+        {% if paper.pdf != "" %}"encoding": { "@type": "MediaObject", "contentUrl": {{ paper.pdf | absolute_url | jsonify }}, "encodingFormat": "application/pdf" },{% endif %}
+        "author": [
+          {% for name in paper.authors %}{"@type":"Person","name":{{ name | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+        ]
+      }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>

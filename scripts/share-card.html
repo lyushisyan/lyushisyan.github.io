@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Shixian Liu | Link preview</title>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <style>
+    body { margin: 0; width: 1200px; height: 630px; background: #fdfcf9; color: #172c40; font: 30px "Inter", sans-serif; }
+    main { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    .brand, h1, p, footer { position: absolute; left: 84px; margin: 0; }
+    .brand { display: flex; align-items: center; gap: 20px; top: 72px; font-size: 25px; font-weight: 500; color: #086863; }
+    h1 { top: 182px; font: 500 108px/1.15 "Source Serif 4", serif; letter-spacing: -4px; }
+    p { top: 326px; line-height: 1.45; font-weight: 450; color: #086863; }
+    footer { bottom: 76px; color: #536679; font-size: 23px; }
+    canvas { position: absolute; top: 0; right: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <canvas width="550" height="630" aria-hidden="true"></canvas>
+    <div class="brand"><img src="../assets/img/profile/favicon.svg" width="54" alt="">sxliu.site</div>
+    <h1>Shixian Liu</h1>
+    <p>Phonon transport<br>and nanoscale heat transfer</p>
+    <footer>Bauman Moscow State Technical University</footer>
+  </main>
+  <script>
+    const g = document.querySelector('canvas').getContext('2d');
+    for (let row = -12; row <= 12; row++) {
+      const y = x => 315 + row * 23 + Math.sin(x / 58 + row * 0.18) * 76;
+      g.globalAlpha = (1 - Math.abs(row) / 14) ** 1.4;
+      g.strokeStyle = '#399c90';
+      g.fillStyle = '#086863';
+      g.beginPath();
+      for (let x = 0; x <= 550; x++) g.lineTo(x, y(x));
+      g.stroke();
+      for (let x = 8; x <= 550; x += 36) {
+        g.beginPath();
+        g.arc(x, y(x), 4.7, 0, 2 * Math.PI);
+        g.fill();
+      }
+    }
+    const fade = g.createLinearGradient(0, 0, 170, 0);
+    fade.addColorStop(0, '#fdfcf9');
+    fade.addColorStop(1, '#fdfcf900');
+    g.globalAlpha = 1;
+    g.fillStyle = fade;
+    g.fillRect(0, 0, 170, 630);
+  </script>
+</body>
+</html>

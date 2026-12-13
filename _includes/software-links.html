@@ -1,0 +1,13 @@
+<div class="software-links">
+  {% if include.project.link %}
+    <a class="software-link resource-link" href="{{ include.project.link }}" target="_blank" rel="noopener noreferrer">{% include link-icon.html name='code' %} GitHub</a>
+  {% endif %}
+  {% if include.project.docs %}
+    <a class="software-link resource-link" href="{{ include.project.docs }}" target="_blank" rel="noopener noreferrer">{% include link-icon.html name='book' %} Docs</a>
+  {% endif %}
+  {% if include.project.papers_page %}
+    <a class="software-link text-link" href="{{ include.project.papers_page | relative_url }}">Papers</a>
+  {% else %}
+    <a class="software-link text-link" href="{{ include.paper.link }}" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+  {% endif %}
+</div>

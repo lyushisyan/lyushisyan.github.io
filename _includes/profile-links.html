@@ -1,0 +1,9 @@
+<div class="profile-links">
+  {% for item in site.data.about.hero.social_links %}
+    {% if item.url contains 'mailto:' %}
+      <a href="{{ item.url }}">{% include link-icon.html name='email' %}{{ item.label }}</a>
+    {% else %}
+      <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.label }} <span aria-hidden="true">↗</span></a>
+    {% endif %}
+  {% endfor %}
+</div>

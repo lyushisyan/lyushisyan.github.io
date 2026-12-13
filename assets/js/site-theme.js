@@ -5,7 +5,6 @@
 
   const updateButton = () => {
     const dark = root.dataset.theme === 'dark';
-    button.textContent = dark ? 'Light mode' : 'Dark mode';
     button.setAttribute('aria-pressed', String(dark));
     button.hidden = false;
   };
@@ -18,9 +17,30 @@
   });
 
   window.addEventListener('storage', (event) => {
-    if (event.key !== 'site-theme') return;
-    root.dataset.theme = event.newValue === 'dark' ? 'dark' : 'light';
+    if (event.key && event.key !== 'site-theme') return;
+    applyTheme();
+    updateButton();
+  });
+  prefersDark.addEventListener('change', () => {
+    applyTheme();
     updateButton();
   });
   updateButton();
+})();
+
+(() => {
+  const menu = document.querySelector('.mobile-navigation');
+  if (!menu) return;
+  document.addEventListener('click', (event) => {
+    if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+  menu.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+  });
 })();

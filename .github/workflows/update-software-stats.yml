@@ -1,0 +1,28 @@
+name: Update software metadata
+on:
+  schedule:
+    - cron: '35 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: node scripts/update-software-stats.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Save changed software metadata
+        run: |
+          git diff --quiet -- _data/software_stats.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/software_stats.json
+          git commit -m "Refresh software release and repository metrics"
+          git push

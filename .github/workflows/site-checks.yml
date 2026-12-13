@@ -35,6 +35,11 @@ jobs:
           node scripts/sync-publications.mjs
           git diff --exit-code -- _data/publications.json assets/bibliography/publications-download.bib
 
+      - name: Verify CSS and JavaScript versions
+        run: |
+          node scripts/asset-versions.mjs
+          git diff --exit-code -- _data/asset_versions.json
+
       - name: Build Jekyll site
         env:
           JEKYLL_ENV: production

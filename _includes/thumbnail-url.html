@@ -1,0 +1,4 @@
+{%- assign filename = include.image | split: "/" | last | replace: ".png", ".webp" -%}
+{%- assign candidate = "/assets/img/thumbnails/" | append: filename -%}
+{%- assign thumbnail = site.static_files | where: "path", candidate | first -%}
+{{- thumbnail.path | default: include.image | relative_url -}}

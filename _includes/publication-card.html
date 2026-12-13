@@ -1,70 +1,83 @@
 {% assign publication = include.publication %}
+{% assign heading = include.feature.short_title | default: publication.title %}
+{% assign paper_url = publication.link %}
+{% if publication.doi != "" %}{% assign paper_url = publication.doi | prepend: "https://doi.org/" %}{% endif %}
 {% assign research_highlight = site.data.research_highlights | where: "publication_key", publication.key | first %}
 {% assign scholar_citation = site.data.scholar_citations[publication.key] %}
-<article id="publication-{{ publication.key }}" class="card publication-card" data-author-role="{% if publication.self_lead %}lead{% else %}other{% endif %}">
-  <figure class="publication-preview-block">
-    <figcaption class="publication-preview-label">{{ publication.abbreviation }}</figcaption>
-    <img class="publication-preview"
-      src="{{ publication.preview | relative_url }}"
-      alt="Visual preview for {{ publication.title }}"
-      width="750"
-      height="500"
-      loading="lazy">
-  </figure>
+<article id="publication-{{ publication.key }}" class="card publication-card" data-identifiers="{{ publication.journal | escape }} {{ publication.doi | escape }} {{ publication.eprint | escape }} {{ publication.abbreviation | escape }}" data-author-role="{% if publication.self_lead %}lead{% else %}other{% endif %}">
+  {% if publication.preview and publication.preview != "" %}
+    <a class="publication-preview-block"{% if include.feature %} data-figure="{{ publication.title | escape }}"{% endif %} href="{{ publication.preview | relative_url }}" aria-label="View figure for {{ publication.title | escape }}" target="_blank" rel="noopener noreferrer">
+      <img class="publication-preview" src="{% include thumbnail-url.html image=publication.preview %}" width="750" height="500" alt="" loading="lazy">
+    </a>
+  {% endif %}
   <div class="publication-body">
-    <h3 class="publication-title">{{ publication.title }}</h3>
-    <p class="publication-authors">{{ publication.authors_html }}</p>
     <p class="publication-venue-line">
-      <em>{{ publication.journal }}</em>{% if publication.year %}, {{ publication.year }}{% endif %}{% if publication.volume != "" %}, Vol. {{ publication.volume }}{% endif %}{% if publication.number != "" %}, No. {{ publication.number }}{% endif %}{% if publication.pages != "" %}, {{ publication.pages }}{% endif %}
+      {% if include.feature %}
+        {% if publication.journal == "arXiv preprint" %}arXiv preprint{% else %}{{ publication.abbreviation | default: publication.journal | escape }}{% endif %} · {{ publication.year }}
+      {% else %}
+        {{ publication.journal | escape }}{% if publication.journal == "arXiv preprint" and publication.eprint != "" %} {{ publication.eprint }}{% endif %} · {{ publication.year }}
+      {% endif %}
+      {% unless include.feature %}
+        {% if publication.volume != "" %} · Vol. {{ publication.volume }}{% endif %}{% if publication.number != "" %}, No. {{ publication.number }}{% endif %}{% if publication.pages != "" %}, {{ publication.pages }}{% endif %}
+        <a href="#publication-{{ publication.key }}" class="paper-permalink" aria-label="Link to {{ publication.title | escape }}" title="Link to this paper">{% include link-icon.html name='link' %}</a>
+      {% endunless %}
     </p>
-
-    {% capture journal_metrics %}
-      {% if publication.impact_factor and publication.impact_factor != "" %}<li><span>IF</span> <strong>{{ publication.impact_factor }}</strong></li>{% endif %}
-      {% if publication.jcr and publication.jcr != "" %}<li><span>JCR</span> <strong>{{ publication.jcr }}</strong></li>{% endif %}
-      {% if publication.scopus and publication.scopus != "" %}<li><span>Scopus</span> <strong>{{ publication.scopus }}</strong></li>{% endif %}
-    {% endcapture %}
-    {% assign journal_metrics = journal_metrics | strip %}
-    {% if journal_metrics != "" %}<ul class="publication-journal-metrics" aria-label="Journal metrics">{{ journal_metrics }}</ul>{% endif %}
-
-    <div class="publication-controls" aria-label="Publication links">
-      {% if publication.doi != "" %}
-        <a class="pub-btn" href="https://doi.org/{{ publication.doi }}" target="_blank" rel="noopener noreferrer">DOI</a>
-      {% elsif publication.link != "" %}
-        <a class="pub-btn" href="{{ publication.link }}" target="_blank" rel="noopener noreferrer">Article</a>
+    <h3 class="publication-title">
+      {% if paper_url and paper_url != "" %}<a class="title-link" href="{{ paper_url }}" target="_blank" rel="noopener noreferrer"{% if include.feature %} title="{{ publication.title | escape }}"{% endif %}>{{ heading | escape }}</a>{% else %}{{ heading | escape }}{% endif %}
+    </h3>
+    <p class="publication-authors">
+      {% if include.feature %}
+        {{ publication.authors.first | escape }}{% if publication.authors.size > 1 %} et al.{% endif %}
+      {% else %}
+        {{ publication.authors_html }}
       {% endif %}
-      {% if research_highlight %}
-        <a class="pub-btn" href="{{ research_highlight.url }}" target="_blank" rel="noopener noreferrer">{{ research_highlight.short_label }}</a>
-      {% endif %}
-      {% if publication.abstract %}
-        <details class="publication-native-detail">
-          <summary>Abstract</summary>
-          <div class="publication-detail"><p>{{ publication.abstract }}</p></div>
-        </details>
-      {% endif %}
-      {% if publication.bibtex %}
-        <details class="publication-native-detail">
-          <summary>BibTeX</summary>
-          <div class="publication-detail bibtex"><pre>{{ publication.bibtex | escape }}</pre></div>
-        </details>
+    </p>
+    {% if include.feature %}
+      <p class="publication-finding">{{ include.feature.summary }}</p>
+    {% else %}
+      {% capture journal_metrics %}
+        {% if publication.impact_factor and publication.impact_factor != "" %}<li>IF {{ publication.impact_factor }}</li>{% endif %}
+        {% if publication.jcr and publication.jcr != "" %}<li>JCR {{ publication.jcr }}</li>{% endif %}
+        {% if publication.scopus and publication.scopus != "" %}<li>Scopus {{ publication.scopus }}</li>{% endif %}
+      {% endcapture %}
+      {% assign journal_metrics = journal_metrics | strip %}
+    {% endif %}
+    <div class="publication-controls">
+      {% if paper_url and paper_url != "" %}
+        <a class="text-link" href="{{ paper_url }}" target="_blank" rel="noopener noreferrer">{% if publication.doi != "" %}DOI{% elsif publication.link contains "arxiv.org" %}arXiv{% else %}Article{% endif %} ↗</a>
       {% endif %}
       {% if publication.pdf != "" %}
-        {% if publication.pdf contains "arxiv.org" %}
-          {% assign pdf_label = "Preprint" %}
-          {% assign pdf_full_label = "Preprint" %}
-        {% else %}
-          {% assign pdf_label = "AAM" %}
-          {% assign pdf_full_label = "Accepted Author Manuscript" %}
+        <a class="text-link" href="{{ publication.pdf | relative_url }}" target="_blank" rel="noopener noreferrer">{% include link-icon.html name='download' %}{% if include.feature %}PDF{% elsif publication.pdf contains "arxiv.org" %}Preprint (PDF){% else %}Manuscript (PDF){% endif %}</a>
+      {% endif %}
+      {% unless include.feature %}
+        {% if research_highlight %}<a class="text-link" href="{{ research_highlight.url }}" target="_blank" rel="noopener noreferrer">{{ research_highlight.short_label }} ↗</a>{% endif %}
+        {% if scholar_citation.count > 0 %}
+          <a class="text-link" href="{{ scholar_citation.url | default: site.data.site_stats.scholar_url }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ scholar_citation.count }} citations on Google Scholar">Cited by {{ scholar_citation.count }}</a>
         {% endif %}
-        <a class="download-link" href="{{ publication.pdf | relative_url }}" target="_blank" rel="noopener noreferrer" title="{{ pdf_full_label }}" aria-label="Open {{ pdf_full_label }} for {{ publication.title | escape }}">{% include link-icon.html name='download' %} {{ pdf_label }}</a>
+      {% endunless %}
+      {% if publication.abstract and publication.abstract != "" %}
+        <details class="publication-native-detail">
+          <summary>Abstract</summary>
+          <div class="publication-detail">
+            {% if include.feature %}<h4>{{ publication.title | escape }}</h4>{% endif %}
+            <p>{{ publication.abstract | escape }}</p>
+          </div>
+        </details>
       {% endif %}
-      {% if scholar_citation %}
-        <a class="publication-scholar-badge" href="{{ scholar_citation.url | default: site.data.site_stats.scholar_url }}" target="_blank" rel="noopener noreferrer" aria-label="View citations for {{ publication.title }} on Google Scholar">
-          <img src="https://img.shields.io/badge/scholar-{{ scholar_citation.count }}-4285F4?logo=googlescholar&amp;labelColor=beige"
-            alt="Google Scholar citations: {{ scholar_citation.count }}"
-            height="20"
-            loading="lazy">
-        </a>
-      {% endif %}
+      {% unless include.feature %}
+        {% if publication.bibtex and publication.bibtex != "" %}
+          <details class="publication-native-detail">
+            <summary>BibTeX</summary>
+            <div class="publication-detail"><pre data-citation>{{ publication.bibtex | escape }}</pre></div>
+          </details>
+        {% endif %}
+        {% if journal_metrics != "" %}
+          <details class="publication-native-detail">
+            <summary>Metrics</summary>
+            <div class="publication-detail"><ul class="publication-journal-metrics" aria-label="Journal metrics">{{ journal_metrics }}</ul></div>
+          </details>
+        {% endif %}
+      {% endunless %}
     </div>
   </div>
 </article>

@@ -3,66 +3,68 @@ title: Software
 description: "Open-source scientific software developed by Shixian Liu for thermal transport and computational materials research."
 permalink: /software/
 hide_title: true
+figures: true
+citations: true
 extra_css:
   - /assets/css/components/listing.css
   - /assets/css/components/software.css
 ---
 <section class="listing-hero software-hero" aria-labelledby="software-heading">
-  <h1 id="software-heading">Software</h1>
-  <p class="listing-hero-summary">Open-source software for phonon calculations and thermal transport simulations.</p>
+  <div>
+    <h1 id="software-heading">Software</h1>
+    <p class="listing-hero-summary">Open-source software for phonon calculations and thermal transport simulations.</p>
+  </div>
 </section>
 
 <div class="software-grid">
   {% for project in site.data.software %}
-  <article class="software-card">
-    <div class="software-logo-wrap">
-      {% if project.logo %}
-        <img class="software-logo" src="{{ project.logo | relative_url }}" alt="{{ project.name }} logo">
-      {% else %}
-        <div class="software-mark" aria-label="{{ project.mark_label | default: project.name }}">
-          <span class="software-mark-wave" aria-hidden="true"></span>
-          <strong>{{ project.mark | default: project.name | slice: 0, 2 }}</strong>
-          <small>{{ project.name }}</small>
-        </div>
-      {% endif %}
-    </div>
-    <div class="software-body">
-      <div class="software-heading-row">
+    {% assign stats = site.data.software_stats[project.name] %}
+    {% assign paper = site.data.publications | where: "key", project.citations[0] | first %}
+    <article id="{{ project.id }}" class="card software-card">
+      <header class="software-heading-row">
+        <img class="software-logo" src="{% include thumbnail-url.html image=project.logo %}" width="64" height="60" alt="">
         <div>
-          <p class="software-kicker">{{ project.category | default: "Research software" }}</p>
-          <h2 class="software-name">{{ project.name }}</h2>
+          <h2>{{ project.name }}</h2>
+          {% if stats %}
+            <div class="software-meta">
+              <a href="{{ project.link }}/releases/tag/{{ stats.version | uri_escape }}">{{ stats.version | escape }}</a>
+              <time datetime="{{ stats.released }}">{{ stats.released | date: "%b %-d, %Y" }}</time>
+              <a href="{{ project.link }}/stargazers">{{ stats.stars }} {% if stats.stars == 1 %}star{% else %}stars{% endif %}</a>
+              <a href="{{ project.link }}/forks">{{ stats.forks }} {% if stats.forks == 1 %}fork{% else %}forks{% endif %}</a>
+            </div>
+          {% endif %}
         </div>
-        {% if project.status %}<span class="software-status">{{ project.status }}</span>{% endif %}
+      </header>
+      <div class="software-body">
+        <p>{{ project.description }}</p>
+        <ul class="software-tags">{% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+        {% include software-links.html project=project paper=paper %}
       </div>
-      {% if project.tagline %}<p class="software-tagline">{{ project.tagline }}</p>{% endif %}
-      {% if project.version or project.language %}
-        <div class="software-meta" aria-label="Software details">
-          {% if project.version %}<span>{{ project.version }}</span>{% endif %}
-          {% if project.language %}<span>{{ project.language }}</span>{% endif %}
-        </div>
-      {% endif %}
-      <p class="software-description">{{ project.description }}</p>
-      {% if project.tags %}
-        <div class="software-tags" aria-label="Project topics">
-          {% for tag in project.tags %}<span>{{ tag }}</span>{% endfor %}
-        </div>
-      {% endif %}
-      <div class="software-links">
-        {% if project.link %}
-          <a class="software-link resource-link" href="{{ project.link }}" target="_blank" rel="noopener noreferrer">{% include link-icon.html name='code' %} Repository</a>
-        {% endif %}
-        {% if project.docs %}
-          <a class="software-link resource-link" href="{{ project.docs }}" target="_blank" rel="noopener noreferrer">{% include link-icon.html name='book' %} Documentation</a>
-        {% endif %}
-        {% if project.papers_page %}
-          <a class="software-link text-link" href="{{ project.papers_page | relative_url }}">Papers</a>
-        {% else %}
-          {% for paper in project.papers %}
-            <a class="software-link text-link" href="{{ paper.url }}" target="_blank" rel="noopener noreferrer">{{ paper.label | default: "Paper" }}</a>
-          {% endfor %}
+      <a class="software-figure" href="{{ paper.preview | relative_url }}" data-figure="{{ project.figure | escape }}" target="_blank" rel="noopener noreferrer">
+        <img src="{% include thumbnail-url.html image=paper.preview %}" alt="{{ project.figure | escape }}" loading="lazy">
+        <span>View workflow ↗</span>
+      </a>
+      <div class="software-actions">
+        <details>
+          <summary>Quick start</summary>
+          <h3>{{ project.example }}</h3>
+          <p>{{ project.requirements }}</p>
+          <pre><code>{{ project.commands | escape }}</code></pre>
+          {% if project.guide %}
+            <a class="text-link" href="{{ project.link }}/blob/main/{{ project.guide }}">Setup guide ↗</a>
+          {% endif %}
+        </details>
+        {% if paper %}
+          <details>
+            <summary>Cite {{ project.name }}</summary>
+            {% for key in project.citations %}
+              {% assign reference = site.data.publications | where: "key", key | first %}
+              <p><a href="{{ reference.link }}">{{ reference.title | escape }} ↗</a></p>
+              <pre data-citation>{{ reference.bibtex | escape }}</pre>
+            {% endfor %}
+          </details>
         {% endif %}
       </div>
-    </div>
-  </article>
+    </article>
   {% endfor %}
 </div>

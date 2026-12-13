@@ -119,7 +119,7 @@ function parseEntry(block) {
   return { type: match[1].toLowerCase(), key: normalizeSpace(match[2]), fields, raw: block.trim() };
 }
 
-function formatAuthors(authorField) {
+function parseAuthors(authorField) {
   return String(authorField || "")
     .split(/\s+and\s+/i)
     .map((rawAuthor) => {
@@ -136,34 +136,9 @@ function formatAuthors(authorField) {
         ? `<strong class="publication-self">${escapeHtml(display)}</strong>`
         : escapeHtml(display);
       const markers = `${equalContribution ? '<sup title="Equal contribution">#</sup>' : ""}${corresponding ? '<sup title="Corresponding author">*</sup>' : ""}`;
-      return name + markers;
+      return { display, html: name + markers, isSelf, equalContribution, corresponding };
     })
-    .filter(Boolean)
-    .join(", ");
-}
-
-function identifySelfRoles(authorField) {
-  const authors = String(authorField || "").split(/\s+and\s+/i);
-  let firstOrCofirst = false;
-  let corresponding = false;
-
-  authors.forEach((rawAuthor, index) => {
-    const equalContribution = /\$\^#\$|\^#|†/.test(rawAuthor);
-    const hasCorrespondingMarker = /\*/.test(rawAuthor);
-    const cleaned = cleanDisplay(rawAuthor)
-      .replace(/\$\^#\$|\^#|†/g, "")
-      .replace(/\*/g, "")
-      .trim();
-    const parts = cleaned.split(",").map(normalizeSpace).filter(Boolean);
-    const display = parts.length > 1 ? `${parts.slice(1).join(" ")} ${parts[0]}` : cleaned;
-    const isSelf = /(^|\s)Shixian\s+Liu$/i.test(display);
-
-    if (!isSelf) return;
-    firstOrCofirst = index === 0 || equalContribution;
-    corresponding = hasCorrespondingMarker;
-  });
-
-  return { firstOrCofirst, corresponding };
+    .filter(author => author.display);
 }
 
 function normalizeDoi(value) {
@@ -230,13 +205,18 @@ const publications = extractEntryBlocks(bibText)
   .map((entry, index) => {
     const fields = entry.fields;
     const doi = normalizeDoi(fields.doi || "");
-    const selfRoles = identifySelfRoles(fields.author);
+    const authors = parseAuthors(fields.author);
+    const self = authors.find(author => author.isSelf);
+    const first = !!self && (self === authors[0] || self.equalContribution);
+    const corresponding = !!self?.corresponding;
     return {
       key: entry.key,
       order: index,
       type: entry.type,
       title: cleanMathText(fields.title),
-      authors_html: formatAuthors(fields.author),
+      authors: authors.map(author => author.display),
+      authors_html: authors.map(author => author.html).join(", "),
+      eprint: normalizeSpace(fields.eprint),
       journal: cleanDisplay(fields.journal || fields.booktitle || fields.venue || ""),
       abbreviation: cleanDisplay(fields.abbr || ""),
       year: Number((fields.year || "").match(/\d{4}/)?.[0] || 0),
@@ -252,9 +232,9 @@ const publications = extractEntryBlocks(bibText)
       jcr: cleanDisplay(fields.jcr || fields.jcr_quartile || ""),
       scopus: cleanDisplay(fields.scopus || fields.scopus_quartile || fields.quartile || fields.q || ""),
       selected: /^(true|1|yes|y)$/i.test(cleanDisplay(fields.selected || "")),
-      self_first_or_cofirst: selfRoles.firstOrCofirst,
-      self_corresponding: selfRoles.corresponding,
-      self_lead: selfRoles.firstOrCofirst || selfRoles.corresponding,
+      self_first_or_cofirst: first,
+      self_corresponding: corresponding,
+      self_lead: first || corresponding,
       bibtex: buildCitationBibtex(entry),
     };
   })

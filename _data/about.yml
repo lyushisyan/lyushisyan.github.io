@@ -1,13 +1,14 @@
 hero:
   avatar: "/assets/img/profile/lsx_900.webp"
-  role: "Ph.D. Candidate · Assistant"
+  role: "Ph.D. candidate & assistant"
   affiliation: "Bauman Moscow State Technical University"
   location: "Moscow, Russia"
   name: "Shixian Liu"
   tagline: "Phonon transport · Micro- and nanoscale heat conduction"
-  cv_label: "CV"
-  cv_url: "/assets/pdf/CV_LIU_SHIXIAN.pdf"
   social_links:
+    - label: "Email"
+      value: "Email"
+      url: "mailto:sxliu98@gmail.com"
     - label: "Google Scholar"
       value: "Google Scholar"
       url: "https://scholar.google.com/citations?user=bLVSRuUAAAAJ"
@@ -17,30 +18,9 @@ hero:
     - label: "GitHub"
       value: "GitHub"
       url: "https://github.com/lyushisyan"
-    - label: "Email"
-      value: "Email"
-      url: "mailto:sxliu98@gmail.com"
   paragraphs:
-    - "I am a Ph.D. candidate and Assistant at Bauman Moscow State Technical University, Moscow. I study phonon transport and heat conduction in nanostructures and low-dimensional materials."
-    - "My work uses molecular dynamics, lattice dynamics, machine-learning interatomic potentials, and Monte Carlo solutions of the phonon Boltzmann transport equation."
+    - "I study how phonons carry heat through nanostructures. I use molecular and lattice dynamics, Monte Carlo simulations and machine-learned interatomic potentials."
   interests:
-    - "Micro/Nanoscale Heat Conduction"
-    - "Phonon Transport"
-    - "Density Functional Theory"
-    - "Molecular & Lattice Dynamics"
-    - "Machine Learning Potentials"
-    - "Monte Carlo for BTE"
-
-experience:
-  - time: "2025–present"
-    detail: "Assistant, Bauman Moscow State Technical University, Moscow, Russia"
-
-education:
-  - time: "2023–2027"
-    detail: "Ph.D. in Thermophysics, Bauman Moscow State Technical University, Moscow, Russia"
-  - time: "2021–2023"
-    detail: "Master in Thermophysics, Bauman Moscow State Technical University, Moscow, Russia"
-  - time: "2019–2021"
-    detail: "Bachelor in Nuclear Power Engineering, Moscow Power Engineering Institute, Moscow, Russia"
-  - time: "2017–2021"
-    detail: "Bachelor in Nuclear Engineering, North China Electric Power University, Beijing, China"
+    - "Phonon hydrodynamics"
+    - "Nanoscale heat transfer"
+    - "Computational thermophysics"

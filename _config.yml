@@ -3,6 +3,7 @@ description: "Personal academic website on thermophysics and phonon transport"
 url: "https://sxliu.site"
 baseurl: ""
 lang: en
+content_updated: "2026-12-13"
 timezone: Europe/Moscow
 markdown: kramdown
 
@@ -34,14 +35,14 @@ sass:
 nav:
   - title: About
     url: /
-  - title: News
-    url: /news/
   - title: Publications
     url: /publications/
   - title: Software
     url: /software/
   - title: Teaching
     url: /teaching/
+  - title: News
+    url: /news/
   - title: CV
     url: /cv/
 
@@ -55,6 +56,8 @@ exclude:
   - assets/css/components/blog.css
   - assets/css/components/post.css
   - tmp
+  - scripts
+  - assets/pdf/CV/**
   - assets/teaching/python/Lecture_01_ZH.pdf
   - assets/teaching/python/Lecture_02_ZH.pdf
   - assets/teaching/python/Lecture_03_ZH.pdf
@@ -64,3 +67,8 @@ defaults:
       path: ""
     values:
       layout: page
+      image: /assets/img/profile/share.png
+  - scope:
+      path: "assets/teaching/nanoheat"
+    values:
+      sitemap: false

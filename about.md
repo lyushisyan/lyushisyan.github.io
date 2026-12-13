@@ -1,10 +1,11 @@
 ---
 title: About
 description: "Biography, research interests, education, experience, selected research, and software by Shixian Liu."
-image: "/assets/img/profile/lsx_900.webp"
 permalink: /about/
+canonical_url: https://sxliu.site/
+sitemap: false
 hide_title: true
-math: true
+figures: true
 seo:
   type: Person
 extra_css:

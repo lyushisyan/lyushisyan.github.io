@@ -7,7 +7,7 @@ extra_css:
   - /assets/css/components/software-papers.css
 ---
 <header class="software-papers-header">
-  <a class="software-papers-back text-link" href="{{ '/software/' | relative_url }}">Software</a>
+  <a class="software-papers-back text-link" href="{{ '/software/' | relative_url }}">← Software</a>
   <h1>NEP-kappa Papers</h1>
 </header>
 
@@ -36,10 +36,10 @@ extra_css:
         {% assign citation_doi = item.doi | default: paper.doi %}
         {% if citation_title %}
           <li value="{{ item.number }}"{% if item.publication_key %} id="{{ item.publication_key }}"{% endif %}>
-            {{ citation_authors }}.
-            <strong>{{ citation_title }}</strong>.
-            <em>{{ citation_journal }}</em>{% if citation_volume != "" %} <strong>{{ citation_volume }}</strong>{% endif %}{% if citation_pages != "" %}, {{ citation_pages }}{% endif %} ({{ citation_year }}).
-            <a class="software-paper-doi" href="https://doi.org/{{ citation_doi }}" target="_blank" rel="noopener noreferrer">https://doi.org/{{ citation_doi }}</a>
+            <h3><a class="title-link" href="https://doi.org/{{ citation_doi }}" target="_blank" rel="noopener noreferrer">{{ citation_title }}</a></h3>
+            <p>{{ citation_authors }}</p>
+            <em>{{ citation_journal }}</em>{% if citation_volume and citation_volume != "" %} <strong>{{ citation_volume }}</strong>{% endif %}{% if citation_pages and citation_pages != "" %}, {{ citation_pages }}{% endif %} ({{ citation_year }}).
+            <a class="software-paper-doi" href="https://doi.org/{{ citation_doi }}" target="_blank" rel="noopener noreferrer">DOI ↗</a>
           </li>
         {% endif %}
       {% endfor %}
